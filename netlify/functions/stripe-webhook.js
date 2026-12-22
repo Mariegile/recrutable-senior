@@ -26,17 +26,17 @@ const { createClient } = require("@supabase/supabase-js");
 const CREDITS_PAR_PRIX = {
   price_1Tc4VaJIuttoT5CIvTfOUxE1: 3,  // recrutable de suite (recharge 2,99 €)
   price_1Tc4Q8JIuttoT5CI6Lri8gEb: 8,  // recrutable mensuel (5,99 €/mois)
-  price_1Tc4GUJIuttoT5CIWxqO5EiI: 60, // recrutable annuel (49,99 €/an)
+  price_1Tc4GUJIuttoT5CIWxqO5EiI: 96, // recrutable annuel (49,99 €/an)
 };
 const CREDITS_PAR_PRODUIT = {
   prod_UbH3qfHEKpOOJ8: 3,  // recrutable de suite
   prod_UbGyMlBSEw6fI5: 8,  // recrutable mensuel
-  prod_UbGoOQAIDMMXYS: 60, // recrutable annuel
+  prod_UbGoOQAIDMMXYS: 96, // recrutable annuel
 };
 
 // Repli : montants EXACTS (centimes) -> crédits, si le prix est inconnu.
 function creditsPourMontant(cents) {
-  if (cents === 4999) return 60;
+  if (cents === 4999) return 96;
   if (cents === 599) return 8;
   if (cents === 299) return 3;
   return 0;

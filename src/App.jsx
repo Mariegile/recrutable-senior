@@ -107,7 +107,7 @@ const CREDITS = {
 const RECHARGE_CREDITS = {
   recharge:  3,   // 2,99 €  → 3 dossiers complets
   mensuel:   8,   // 5,99 €/mois → 8 dossiers complets
-  annuel:   60,   // 49,99 €/an → 60 dossiers complets (économie significative)
+  annuel:   96,   // 49,99 €/an → 96 dossiers complets (12 × 8, 30 % de moins que le mensuel)
 };
 
 const LIMITS = {
@@ -4477,7 +4477,7 @@ function OffresModal({ open, onClose, credits, onRedeem }) {
       key: "annuel",
       label: T("Abonnement annuel", "Annual subscription"),
       prix: "49,99 €", sous: T("soit 4,16 € / mois", "that's €4.16 / month"),
-      items: [T("60 dossiers complets dans l'année", "60 complete sets per year"), T("Économisez 30 % vs mensuel", "Save 30% vs monthly"), T("Accès complet 12 mois", "Full access for 12 months")],
+      items: [T("96 dossiers complets dans l'année", "96 complete sets per year"), T("Économisez 30 % vs mensuel", "Save 30% vs monthly"), T("Accès complet 12 mois", "Full access for 12 months")],
       href: stripeUrl(STRIPE_ANNUEL),
       cta: T("Choisir l'annuel, 49,99 €", "Choose annual, €49.99"),
       badge: T("★ Meilleure offre", "★ Best value"),

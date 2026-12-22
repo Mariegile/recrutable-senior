@@ -122,7 +122,7 @@ test("05 corps encodé en base64 accepté", async () => {
 });
 
 // ═══ Crédits par offre ══════════════════════════════════════════════
-for (const [cle, credits, montant] of [["recharge", 3, 299], ["mensuel", 8, 599], ["annuel", 60, 4999]]) {
+for (const [cle, credits, montant] of [["recharge", 3, 299], ["mensuel", 8, 599], ["annuel", 96, 4999]]) {
   test(`06 ${cle} : ${credits} crédits`, async () => {
     const b = banc({ ["cs_" + cle]: [ligne(cle)] });
     const r = await b.handler(evenement(b.stripe, "checkout.session.completed", session({ id: "cs_" + cle, amount_total: montant, mode: cle === "recharge" ? "payment" : "subscription", customer: cle === "recharge" ? null : "cus_NOUVEAU" })));
@@ -218,11 +218,11 @@ test("20 renouvellement mensuel (invoice.paid, subscription_cycle) -> +8", async
   await b.handler(evenement(b.stripe, "invoice.paid", facture({ id: "in_m1" })));
   assert.equal(b.solde(U2), 13);
 });
-test("21 renouvellement annuel, ancien format API (line.price) -> +60", async () => {
+test("21 renouvellement annuel, ancien format API (line.price) -> +96", async () => {
   const b = banc();
   await b.handler(evenement(b.stripe, "invoice.paid", facture({ id: "in_a1", amount_paid: 4999,
     lines: { data: [{ amount: 4999, quantity: 1, price: { id: PRIX.annuel, product: PROD.annuel } }] } })));
-  assert.equal(b.solde(U2), 65);
+  assert.equal(b.solde(U2), 101);
 });
 test("22 1re facture d'abonnement (subscription_create) -> ignorée (déjà créditée par la session)", async () => {
   const b = banc();

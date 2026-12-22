@@ -96,7 +96,7 @@ const CGV = {
         { liste: [
           "Recharge : 2,99 €, paiement unique, 3 crédits.",
           "Abonnement mensuel : 5,99 € par mois, 8 crédits par mois, sans engagement.",
-          "Abonnement annuel : 49,99 € par an, 60 crédits.",
+          "Abonnement annuel : 49,99 € par an, 96 crédits.",
         ] },
         "1 crédit = 1 dossier complet pour une offre : réécriture du CV, puis lettre de motivation, traduction et pistes de reconversion associées, téléchargement et copie.",
         "Pour garantir le service à tous, des limites d'usage quotidiennes s'appliquent (par exemple 30 réécritures par jour et par compte).",
@@ -149,7 +149,7 @@ const CGV = {
         { liste: [
           "Top-up: €2.99, one-time payment, 3 credits.",
           "Monthly subscription: €5.99 per month, 8 credits per month, no commitment.",
-          "Annual subscription: €49.99 per year, 60 credits.",
+          "Annual subscription: €49.99 per year, 96 credits.",
         ] },
         "1 credit = 1 complete set for one job: résumé rewrite, then the related cover letter, translation and career-change ideas, download and copy.",
         "Daily usage limits apply (for example 30 rewrites per day per account).",

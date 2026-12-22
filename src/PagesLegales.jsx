@@ -8,8 +8,8 @@ import { useEffect, useState } from "react";
 
 const LANG_KEY = "recrutable_lang";
 const EMAIL = "recrutable@proton.me";
-const MAJ = "2 octobre 2026";
-const MAJ_EN = "October 2, 2026";
+const MAJ = "22 décembre 2026";
+const MAJ_EN = "December 22, 2026";
 
 const C = {
   bg: "#F5F0E8", card: "#FFFFFF", subtle: "#FAF7F2", border: "#E5DDD0",
@@ -30,18 +30,18 @@ const MENTIONS = {
       { h: "Éditeur du site", p: [
         { liste: [
           "Nom : Virgile Chrétien",
-          "Statut : entrepreneur individuel (micro-entreprise) [À COMPLÉTER : statut exact, immatriculation en cours]",
-          "SIRET : [À COMPLÉTER]",
-          "Adresse : [À COMPLÉTER]",
-          "Téléphone : [À COMPLÉTER]",
+          "Statut : entrepreneur individuel (EI), micro-entreprise",
+          "SIRET : 132 192 188 00010, RCS Melun 132 192 188",
+          "Adresse : 460 rue de la Fosse aux Anglais, 77190 Dammarie-les-Lys, France",
+          "Téléphone : 06 25 95 86 25",
           `E-mail : ${EMAIL}`,
-          "TVA : [À COMPLÉTER : « TVA non applicable, article 293 B du CGI » si franchise en base, ou numéro de TVA intracommunautaire]",
+          "TVA : TVA non applicable, article 293 B du CGI",
         ] },
         "Directeur de la publication : Virgile Chrétien.",
       ] },
       { h: "Hébergement", p: [
         "Le site est hébergé par Netlify, Inc., 101 2nd Street, San Francisco, CA 94105, États-Unis (www.netlify.com).",
-        "Les données des comptes et des crédits sont hébergées par Supabase Inc. (www.supabase.com) [À COMPLÉTER : région d'hébergement du projet Supabase].",
+        "Les données des comptes et des crédits sont hébergées par Supabase Inc. (www.supabase.com) dans l'Union européenne (Irlande).",
       ] },
       { h: "Propriété intellectuelle", p: [
         "La marque Recrutable, le logo, les textes, l'interface et le code du site sont protégés. Toute reproduction sans autorisation écrite est interdite.",
@@ -58,18 +58,18 @@ const MENTIONS = {
       { h: "Publisher", p: [
         { liste: [
           "Name: Virgile Chrétien",
-          "Status: sole trader (French micro-entreprise) [TO COMPLETE: exact status, registration in progress]",
-          "SIRET: [TO COMPLETE]",
-          "Address: [TO COMPLETE]",
-          "Phone: [TO COMPLETE]",
+          "Status: sole trader (entrepreneur individuel, EI), French micro-entreprise",
+          "SIRET: 132 192 188 00010, RCS Melun 132 192 188",
+          "Address: 460 rue de la Fosse aux Anglais, 77190 Dammarie-les-Lys, France",
+          "Phone: +33 6 25 95 86 25",
           `Email: ${EMAIL}`,
-          "VAT: [TO COMPLETE]",
+          "VAT not applicable, article 293 B of the French Tax Code (CGI)",
         ] },
         "Publication director: Virgile Chrétien.",
       ] },
       { h: "Hosting", p: [
         "The site is hosted by Netlify, Inc., 101 2nd Street, San Francisco, CA 94105, USA (www.netlify.com).",
-        "Account and credit data are hosted by Supabase Inc. (www.supabase.com) [TO COMPLETE: Supabase project region].",
+        "Account and credit data are hosted by Supabase Inc. (www.supabase.com) in the European Union (Ireland).",
       ] },
       { h: "Intellectual property", p: [
         "The Recrutable brand, logo, texts, interface and code are protected. Any reproduction without written permission is prohibited.",
@@ -92,7 +92,7 @@ const CGV = {
         "L'analyse est gratuite et ne nécessite pas de compte. La réécriture du CV, la lettre et l'achat de crédits nécessitent un compte (e-mail et mot de passe, ou connexion Google). Vous êtes responsable de la confidentialité de vos identifiants.",
       ] },
       { h: "3. Offres et prix", p: [
-        "Les prix sont indiqués en euros, toutes taxes comprises. [À COMPLÉTER : mention TVA, par exemple « TVA non applicable, article 293 B du CGI »]",
+        "Les prix sont indiqués en euros, toutes taxes comprises. TVA non applicable, article 293 B du CGI.",
         { liste: [
           "Recharge : 2,99 €, paiement unique, 3 crédits.",
           "Abonnement mensuel : 5,99 € par mois, 8 crédits par mois, sans engagement.",
@@ -113,7 +113,7 @@ const CGV = {
         "Les crédits et les documents générés sont des contenus numériques fournis immédiatement après le paiement, sans support matériel.",
         "Conformément à l'article L221-28, 13° du Code de la consommation, le droit de rétractation ne peut pas être exercé pour un contenu numérique dont l'exécution a commencé, après votre accord préalable exprès et votre renoncement exprès à ce droit, recueillis avant le paiement.",
         "Avant tout paiement, vous devez cocher la case : « J'accepte les conditions générales de vente. Je demande l'accès immédiat aux crédits et je renonce à mon droit de rétractation dès leur utilisation. » Votre accord est enregistré et horodaté sur nos serveurs. Tant qu'aucun crédit acheté n'a été utilisé, vous pouvez demander le remboursement de l'achat dans les 14 jours.",
-        "[À COMPLÉTER : confirmation de l'accord sur support durable, par exemple mention dans le reçu ou la facture Stripe envoyés par e-mail.]",
+        `Vous pouvez demander à tout moment une copie de votre accord à ${EMAIL}.`,
       ] },
       { h: "6. Échec technique et remboursement", p: [
         "Si la réécriture échoue pour une raison technique (erreur du service d'intelligence artificielle, réponse incomplète, coupure), le crédit débité est automatiquement recrédité sur votre compte.",
@@ -125,8 +125,8 @@ const CGV = {
         "Vous vous engagez à ne saisir que des informations vous concernant ou que vous êtes autorisé à utiliser.",
       ] },
       { h: "8. Réclamations et médiation", p: [
-        `Pour toute réclamation : ${EMAIL}. Nous répondons sous 7 jours ouvrés [À COMPLÉTER : délai].`,
-        "En cas de litige non résolu après réclamation écrite auprès de nous, vous pouvez recourir gratuitement au médiateur de la consommation : [À COMPLÉTER : nom, adresse postale et site du médiateur après adhésion].",
+        `Pour toute réclamation : ${EMAIL}. Nous répondons sous 7 jours ouvrés.`,
+        "En cas de litige non résolu après réclamation écrite auprès de nous, vous pouvez recourir gratuitement au médiateur de la consommation : désignation en cours ; ses coordonnées seront publiées ici.",
       ] },
       { h: "9. Droit applicable", p: [
         "Les présentes conditions sont soumises au droit français. À défaut d'accord amiable, le litige relève des tribunaux compétents, le consommateur pouvant saisir la juridiction du lieu où il demeurait au moment de la commande.",
@@ -145,7 +145,7 @@ const CGV = {
         "The analysis is free and needs no account. The rewrite, the letter and buying credits require an account (email and password, or Google sign-in).",
       ] },
       { h: "3. Offers and prices", p: [
-        "Prices are in euros, all taxes included. [TO COMPLETE: VAT statement]",
+        "Prices are in euros, all taxes included. VAT not applicable, article 293 B of the French Tax Code.",
         { liste: [
           "Top-up: €2.99, one-time payment, 3 credits.",
           "Monthly subscription: €5.99 per month, 8 credits per month, no commitment.",
@@ -166,7 +166,7 @@ const CGV = {
         "Credits and generated documents are digital content supplied immediately after payment.",
         "Under article L221-28 13° of the French Consumer Code, the right of withdrawal does not apply to digital content whose supply has started with your prior express consent and express waiver of that right, collected before payment.",
         "Before paying, you must tick a box accepting these terms, requesting immediate access to the credits and waiving your right of withdrawal once they are used. Your consent is recorded and timestamped on our servers. As long as no purchased credit has been used, you may request a refund within 14 days.",
-        "[TO COMPLETE: confirmation on a durable medium, e.g. in the Stripe receipt or invoice.]",
+        `You may request a copy of your consent at any time at ${EMAIL}.`,
       ] },
       { h: "6. Technical failure and refunds", p: [
         "If a rewrite fails for a technical reason, the credit is automatically returned to your account.",
@@ -177,7 +177,7 @@ const CGV = {
         "Documents are generated from the information you provide; always review them before sending. Recrutable does not guarantee an interview or a job.",
       ] },
       { h: "8. Complaints and mediation", p: [
-        `Complaints: ${EMAIL}. Consumer mediator: [TO COMPLETE].`,
+        `Complaints: ${EMAIL}. Consumer mediator: being appointed; contact details will be published here.`,
       ] },
       { h: "9. Governing law", p: ["French law applies."] },
     ],
@@ -212,25 +212,25 @@ const CONFIDENTIALITE = {
       { h: "Durées de conservation", p: [
         { liste: [
           "CV et offres : non conservés sur nos serveurs. Ils restent enregistrés dans votre navigateur (stockage local) pour reprendre votre session, jusqu'à ce que vous cliquiez sur « Nouvelle candidature » ou effaciez les données du site.",
-          "Côté Anthropic : traitement le temps de la requête, puis conservation limitée selon la politique de l'API d'Anthropic [À COMPLÉTER : durée actuelle indiquée par Anthropic, à vérifier].",
-          "Compte et solde de crédits : tant que le compte existe ; supprimés sur demande [À COMPLÉTER : durée d'inactivité au-delà de laquelle le compte est supprimé].",
+          "Côté Anthropic : traitement le temps de la requête, puis suppression sous 30 jours au plus, sauf exceptions prévues par la politique d'Anthropic (violation de ses règles d'usage, obligation légale).",
+          "Compte et solde de crédits : tant que le compte existe ; supprimés sur simple demande par e-mail.",
           "Historique des paiements et transactions : 10 ans (obligation comptable).",
           "Preuves de consentement avant paiement : durée de la relation contractuelle, puis 5 ans (prescription).",
-          "Compteurs d'utilisation quotidiens : [À COMPLÉTER : durée réelle de conservation en base].",
+          "Compteurs d'utilisation quotidiens : tant que le compte existe.",
           "Adresse IP pour la limitation des requêtes : en mémoire, quelques minutes, non enregistrée. Journaux de l'hébergeur : selon la politique de Netlify.",
         ] },
       ] },
       { h: "Destinataires et sous-traitants", p: [
         { liste: [
           "Netlify, Inc. (hébergement du site et des fonctions serveur), États-Unis.",
-          "Supabase Inc. (base de données, comptes et authentification) [À COMPLÉTER : région d'hébergement].",
+          "Supabase Inc. (base de données, comptes et authentification) base hébergée dans l'Union européenne (Irlande).",
           "Stripe Payments Europe Ltd (paiement), Irlande, avec des transferts possibles vers Stripe, Inc. aux États-Unis.",
           "Anthropic PBC (intelligence artificielle : réécriture, lettre, traduction), États-Unis. Le contenu de votre CV et de l'offre lui est transmis pour chaque génération.",
           "Google (uniquement si vous choisissez la connexion avec Google). Les polices de caractères sont hébergées sur notre site : aucun appel à Google Fonts.",
         ] },
       ] },
       { h: "Transferts hors de l'Union européenne", p: [
-        "Certains prestataires sont situés aux États-Unis, en particulier Anthropic, qui traite le contenu des CV. Ces transferts sont encadrés par le cadre de protection des données UE-États-Unis (Data Privacy Framework) lorsque le prestataire y est certifié, et/ou par les clauses contractuelles types de la Commission européenne prévues dans les accords de traitement des données de ces prestataires. [À COMPLÉTER : vérifier, pour chaque prestataire, le mécanisme applicable (certification DPF de Netlify, Stripe, Anthropic, Supabase ; clauses contractuelles types) et la signature des accords de traitement (DPA).]",
+        "Certains prestataires sont situés aux États-Unis, en particulier Anthropic, qui traite le contenu des CV. Ces transferts sont encadrés par le cadre de protection des données UE-États-Unis (Data Privacy Framework) lorsque le prestataire y est certifié, et/ou par les clauses contractuelles types de la Commission européenne prévues dans les accords de traitement des données de ces prestataires.",
       ] },
       { h: "Stockage dans votre navigateur et cookies", p: [
         "Recrutable n'utilise aucun cookie de mesure d'audience ni de publicité. Le site enregistre dans votre navigateur (stockage local) uniquement des données nécessaires à son fonctionnement, qui ne nécessitent pas de consentement :",
@@ -273,23 +273,23 @@ const CONFIDENTIALITE = {
       { h: "Retention", p: [
         { liste: [
           "Résumés and postings: not stored on our servers; kept in your browser until you start a new application or clear site data.",
-          "Anthropic: limited retention under Anthropic's API policy [TO COMPLETE].",
-          "Account and balance: while the account exists [TO COMPLETE: inactivity period].",
+          "Anthropic: deleted within 30 days at most, save for the exceptions in Anthropic's policy (usage policy violations, legal obligations).",
+          "Account and balance: while the account exists; deleted on request by email.",
           "Payment history: 10 years (accounting obligation).",
-          "Daily usage counters: [TO COMPLETE].",
+          "Daily usage counters: while the account exists.",
         ] },
       ] },
       { h: "Processors", p: [
         { liste: [
           "Netlify, Inc. (hosting), USA.",
-          "Supabase Inc. (database and authentication) [TO COMPLETE: region].",
+          "Supabase Inc. (database and authentication) database hosted in the European Union (Ireland).",
           "Stripe Payments Europe Ltd (payments), Ireland, with possible transfers to the USA.",
           "Anthropic PBC (artificial intelligence), USA.",
           "Google (only if you choose Google sign-in). Fonts are self-hosted: no call to Google Fonts.",
         ] },
       ] },
       { h: "Transfers outside the EU", p: [
-        "Some providers are in the USA, notably Anthropic, which processes résumé content. Transfers rely on the EU-US Data Privacy Framework where the provider is certified and/or the European Commission's standard contractual clauses. [TO COMPLETE: check each provider.]",
+        "Some providers are in the USA, notably Anthropic, which processes résumé content. Transfers rely on the EU-US Data Privacy Framework where the provider is certified and/or the European Commission's standard contractual clauses.",
       ] },
       { h: "Browser storage and cookies", p: [
         "No analytics or advertising cookies. The site stores in your browser only what it needs to work: recrutable_session_v1 (your work in progress), recrutable_lang (language), sb-…-auth-token (login session), recrutable_used_sessions (processed payments), recrutable_credits (legacy counter), achat_apres_connexion (purchase started before login). Stripe may set its own cookies on its payment page.",
@@ -372,12 +372,7 @@ export default function PagesLegales({ chemin }) {
           <h1 style={{ fontFamily: SERIF, fontSize: "28px", lineHeight: 1.2, margin: "0 0 6px", color: C.text, letterSpacing: "normal", fontWeight: 700 }}>{page.titre}</h1>
           <p style={{ fontSize: "13px", color: C.muted, margin: "0 0 16px" }}>{T(`Dernière mise à jour : ${MAJ}`, `Last updated: ${MAJ_EN}`)}</p>
 
-          <div role="note" style={{ background: C.warnBg, color: C.warnText, borderRadius: "10px", padding: "12px 14px", fontSize: "14px", lineHeight: 1.5, marginBottom: "18px" }}>
-            {T("Modèle à faire relire par un professionnel du droit avant publication : ce texte ne constitue pas un avis juridique. Les champs surlignés sont à compléter.",
-               "Template to be reviewed by a legal professional before publication: this text is not legal advice. Highlighted fields must be completed.")}
-          </div>
-
-          {page.intro && <p style={{ fontStyle: "italic", color: C.text2 }}>{page.intro}</p>}
+{page.intro && <p style={{ fontStyle: "italic", color: C.text2 }}>{page.intro}</p>}
 
           {page.sections.map(sec => (
             <section key={sec.h} style={{ marginTop: "22px" }}>

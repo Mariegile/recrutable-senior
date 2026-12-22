@@ -1,4 +1,4 @@
-# Configuration Netlify pour Recrutable Senior
+# Configuration Netlify pour Recrutable
 # Permet à Netlify de trouver les fonctions serverless
 
 [build]
